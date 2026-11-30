@@ -79,8 +79,9 @@ func setBucketQuota(ctx context.Context, ac *AdminClient, bucket *string, bucket
 			return fmt.Errorf("unsupported quota type %s", bucketQuota.QuotaType)
 		}
 		if err := ac.setBucketQuota(ctx, *bucket, &madmin.BucketQuota{
-			Size: uint64(bucketQuota.Amount),
-			Type: quotaType,
+			Quota: uint64(bucketQuota.Amount),
+			Size:  uint64(bucketQuota.Amount),
+			Type:  quotaType,
 		}); err != nil {
 			return err
 		}
