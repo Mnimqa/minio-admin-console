@@ -45,6 +45,7 @@ jobs:
           path: trivy-report.txt
       - uses: softprops/action-gh-release@v2
         with:
+          files: trivy-report.txt
           body: |
             Docker image:
             ```
