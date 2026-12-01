@@ -1,14 +1,14 @@
 # Console
 
-![Workflow](https://github.com/georgmangold/console/actions/workflows/jobs.yaml/badge.svg) ![license](https://img.shields.io/badge/license-AGPL%20V3-blue) ![binarydownloads](https://img.shields.io/github/downloads/georgmangold/console/total?label=GitHub%20Release%20Downloads) ![ghcr](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fghcr-badge.elias.eu.org%2Fapi%2Fgeorgmangold%2Fconsole%2Fconsole&query=downloadCount&logo=refinedgithub&label=ghcr.io%20Container%20Pulls&color=9E95B7)
+![Workflow](https://github.com/Mnimqa/console/actions/workflows/release.yml/badge.svg) ![license](https://img.shields.io/badge/license-AGPL%20V3-blue) ![release](https://img.shields.io/github/v/release/Mnimqa/console?label=release) ![downloads](https://img.shields.io/github/downloads/Mnimqa/console/total?label=Release%20Downloads) ![ghcr](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fghcr-badge.elias.eu.org%2Fapi%2Fmnimqa%2Fconsole%2Fconsole&query=downloadCount&logo=refinedgithub&label=ghcr.io%20Container%20Pulls&color=9E95B7)
 
-Console is a graphical admin management browser user interface for [MinIO® Server](https://github.com/minio/minio)
+Console is a graphical admin management browser user interface for [MinIO® Server](https://github.com/minio/minio).
 
 > [!NOTE]
-> Console is a fork of the old [MinIO Console](https://github.com/minio/object-browser) for my own personal educational purposes, and therefore it incorporates MinIO® source code. You may also want to look for other maintained [forks](https://github.com/minio/object-browser/forks).
+> This is a maintained fork of [georgmangold/console](https://github.com/georgmangold/console) (itself a fork of the old [MinIO Console](https://github.com/minio/object-browser)), and therefore it incorporates MinIO® source code. The fork carries fixes and security updates on top of upstream releases; see [Fork changes](#fork-changes).
 
 > [!IMPORTANT]
->  **MINIO** is a registered trademark of the MinIO Corporation. Consequently, this project is not affiliated with or endorsed by the MinIO Corporation.
+> **MINIO** is a registered trademark of the MinIO Corporation. Consequently, this project is not affiliated with or endorsed by the MinIO Corporation.
 
 | Login                                    | Metrics                                             | Object Browser                         |
 |------------------------------------------|-----------------------------------------------------|----------------------------------------|
@@ -16,59 +16,50 @@ Console is a graphical admin management browser user interface for [MinIO® Serv
 | ![Performance](images/4_performance.png) | ![CommandInterface](images/5_command_interface.png) |                                        |
 | **Performance/ Speedtest**               | **<kbd>Ctrl</kbd>/<kbd>Strg</kbd> + <kbd>k</kbd>**  |                                        |
 
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
 
-- [Console](#console)
-  - [Install](#install)
-    - [Binary Releases](#binary-releases)
-    - [Docker](#docker)
-    - [Build from source](#build-from-source)
-  - [Setup](#setup)
-    - [1. Create a user `console` using `mc`](#1-create-a-user-console-using-mc)
-    - [2. Create a policy for `console` with admin access to all resources (for testing)](#2-create-a-policy-for-console-with-admin-access-to-all-resources-for-testing)
-    - [3. Set the policy for the new `console` user](#3-set-the-policy-for-the-new-console-user)
-  - [Start Console service:](#start-console-service)
+- [Install](#install)
+  - [Docker](#docker)
+  - [Build from source](#build-from-source)
+- [Setup](#setup)
+- [Start Console service](#start-console-service)
+- [Fork changes](#fork-changes)
+- [Versioning and releases](#versioning-and-releases)
 - [Documentation](#documentation)
-- [Contribute to Console Project](#contribute-to-console-project)
 - [License](#license)
 
-<!-- markdown-toc end -->
 ## Install
 
-### Binary Releases ![binarydownloads](https://img.shields.io/github/downloads/georgmangold/console/total)
-|   OS    |  ARCH   |                                                Binary                                                       |
-|:-------:|:-------:|:-----------------------------------------------------------------------------------------------------------:|
-|  Linux  |  amd64  |     [linux-amd64](https://github.com/georgmangold/console/releases/latest/download/console-linux-amd64)     |
-|  Linux  |  arm64  |     [linux-arm64](https://github.com/georgmangold/console/releases/latest/download/console-linux-arm64)     |
-|  Linux  |   arm   |       [linux-arm](https://github.com/georgmangold/console/releases/latest/download/console-linux-arm)       |
-|  Apple  |  amd64  |    [darwin-amd64](https://github.com/georgmangold/console/releases/latest/download/console-darwin-amd64)    |
-|  Apple  |  arm64  |    [darwin-amd64](https://github.com/georgmangold/console/releases/latest/download/console-darwin-arm64)    |
-| Windows |  amd64  | [windows-amd64](https://github.com/georgmangold/console/releases/latest/download/console-windows-amd64.exe) |
-
-For Checksums, DEB and RPM Packages visit latest [Release Page](https://github.com/georgmangold/console/releases/latest/).
-
 ### Docker
-Pull the latest release via: [Github Packages](https://github.com/georgmangold/console/pkgs/container/console) ![ghcr](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fghcr-badge.elias.eu.org%2Fapi%2Fgeorgmangold%2Fconsole%2Fconsole&query=downloadCount&logo=refinedgithub&label=ghcr.io%20Container%20Pulls&color=9E95B7)
+
+Published images: [GitHub Packages](https://github.com/Mnimqa/console/pkgs/container/console)
+
 ```
-docker pull ghcr.io/georgmangold/console
+docker pull ghcr.io/mnimqa/console:latest
 ```
-Run it with and replace `YOUR_MINIO_SERVER_URL` with your own MinIO Server URL
+
+Run it, replacing `YOUR_MINIO_SERVER_URL` with your own MinIO Server URL:
+
 ```
-docker run -p 127.0.0.1:9090:9090 -e CONSOLE_MINIO_SERVER=https://YOUR_MINIO_SERVER_URL ghcr.io/georgmangold/console
+docker run -p 127.0.0.1:9090:9090 -e CONSOLE_MINIO_SERVER=https://YOUR_MINIO_SERVER_URL ghcr.io/mnimqa/console
 ```
+
 > [!NOTE]
 > If you have changed the region on your MinIO Server from the default `us-east-1` you need to set the Environment Variable `CONSOLE_MINIO_REGION=` as well.
 
 ### Build from source
+
 > [!NOTE]
 > You will need a working Go environment. Therefore, please follow [How to install Go](https://golang.org/doc/install).
-> Minimum version required is ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/georgmangold/console)
+> Minimum version required is ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/Mnimqa/console)
 
 ```
-go install github.com/georgmangold/console/cmd/console@latest
+git clone https://github.com/Mnimqa/console.git
+cd console
+docker build -t console .
 ```
-Refer to [DEVELOPMENT.md](DEVELOPMENT.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for more Information on how to build this project.
+
+Refer to [DEVELOPMENT.md](DEVELOPMENT.md) and [CONTRIBUTING.md](CONTRIBUTING.md) for more information on how to build this project.
 
 ## Setup
 
@@ -168,16 +159,16 @@ mc admin policy attach myminio consoleAdmin --user=console
 > }
 > ```
 
-## Start Console service:
+## Start Console service
 
-Before running console service, following environment settings must be supplied
+Before running console service, following environment settings must be supplied:
 
 ```sh
 # MinIO Endpoint
 export CONSOLE_MINIO_SERVER=http://localhost:9000
 ```
 
-Now start the console service.
+Now start the console service:
 
 ```
 ./console server
@@ -189,22 +180,29 @@ By default `console` runs on port `9090` this can be changed with `--port` of yo
 > [!NOTE]
 > If you have changed the region on your MinIO Server from the default `us-east-1` you need to set the Environment Variable `CONSOLE_MINIO_REGION=` as well.
 
+## Fork changes
+
+On top of upstream this fork carries:
+
+- **Bucket quota compatibility fix.** Saving a quota from the console now writes both the deprecated `quota` and the current `size` fields. Community MinIO servers export `minio_bucket_quota_total_bytes` from the deprecated field only, and older `mc` clients read only that field; with the fix, quotas saved from the UI keep their Prometheus metric and show correctly in `mc`, while enforcement is unchanged.
+- **Security updates.** Vulnerable Go dependencies bumped (grpc, golang.org/x/crypto, x/net, x/text, klauspost/compress, prometheus) and the build toolchain updated; the published image scans clean with Trivy (0 findings at the time of release).
+
+## Versioning and releases
+
+Release tags follow `v<upstream-base>-<fork-revision>`, e.g. `v1.9.1-1` is the first fork revision on top of upstream `v1.9.1`. Pushing a tag builds the console image via GitHub Actions, publishes it to GHCR with the release tag and `latest`, and creates a GitHub release linking the image.
+
 ## Documentation
 
 See [documentation](docs/README.md) and [FAQ](docs/README.md#faq) for more information.
-
-## Contribute to console Project
-
-Please follow console [Contributor's Guide](./CONTRIBUTING.md)
-
 
 ## License
 
 Console is licensed under the [GNU AGPLv3](LICENSE).
 
 ## Star History
+
 <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=georgmangold/console&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=georgmangold/console&type=date&legend=top-left" />
-   <img alt="Console Star History Chart" src="https://api.star-history.com/svg?repos=georgmangold/console&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Mnimqa/console&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Mnimqa/console&type=date&legend=top-left" />
+   <img alt="Console Star History Chart" src="https://api.star-history.com/svg?repos=Mnimqa/console&type=date&legend=top-left" />
  </picture>
