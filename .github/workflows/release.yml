@@ -30,7 +30,7 @@ jobs:
             ${{ env.IMAGE }}:latest
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
       - name: Trivy scan
-        uses: aquasec/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:${{ github.ref_name }}
           format: table
