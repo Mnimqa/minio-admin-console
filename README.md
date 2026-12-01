@@ -1,6 +1,6 @@
 # Console
 
-![Workflow](https://github.com/Mnimqa/console/actions/workflows/release.yml/badge.svg) ![license](https://img.shields.io/badge/license-AGPL%20V3-blue) ![release](https://img.shields.io/github/v/release/Mnimqa/console?label=release) ![downloads](https://img.shields.io/github/downloads/Mnimqa/console/total?label=Release%20Downloads) ![ghcr](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fghcr-badge.elias.eu.org%2Fapi%2Fmnimqa%2Fconsole%2Fconsole&query=downloadCount&logo=refinedgithub&label=ghcr.io%20Container%20Pulls&color=9E95B7)
+![Workflow](https://github.com/Mnimqa/minio-admin-console/actions/workflows/release.yml/badge.svg) ![license](https://img.shields.io/badge/license-AGPL%20V3-blue) ![release](https://img.shields.io/github/v/release/Mnimqa/minio-admin-console?label=release) ![downloads](https://img.shields.io/github/downloads/Mnimqa/minio-admin-console/total?label=Release%20Downloads) ![ghcr](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fghcr-badge.elias.eu.org%2Fapi%2Fmnimqa%2Fminio-admin-console%2Fminio-admin-console&query=downloadCount&logo=refinedgithub&label=ghcr.io%20Container%20Pulls&color=9E95B7)
 
 Console is a graphical admin management browser user interface for [MinIO® Server](https://github.com/minio/minio).
 
@@ -32,16 +32,19 @@ Console is a graphical admin management browser user interface for [MinIO® Serv
 
 ### Docker
 
-Published images: [GitHub Packages](https://github.com/Mnimqa/console/pkgs/container/console)
+Published images: [GitHub Packages](https://github.com/Mnimqa/minio-admin-console/pkgs/container/minio-admin-console)
 
 ```
-docker pull ghcr.io/mnimqa/console:latest
+docker pull ghcr.io/mnimqa/minio-admin-console:latest
 ```
+
+> [!NOTE]
+> Release `v1.9.1-1` was published before the repository rename and lives under the old package name: `ghcr.io/mnimqa/console:v1.9.1-1`. Releases from `v1.9.1-2` on use `ghcr.io/mnimqa/minio-admin-console`.
 
 Run it, replacing `YOUR_MINIO_SERVER_URL` with your own MinIO Server URL:
 
 ```
-docker run -p 127.0.0.1:9090:9090 -e CONSOLE_MINIO_SERVER=https://YOUR_MINIO_SERVER_URL ghcr.io/mnimqa/console
+docker run -p 127.0.0.1:9090:9090 -e CONSOLE_MINIO_SERVER=https://YOUR_MINIO_SERVER_URL ghcr.io/mnimqa/minio-admin-console
 ```
 
 > [!NOTE]
@@ -51,10 +54,10 @@ docker run -p 127.0.0.1:9090:9090 -e CONSOLE_MINIO_SERVER=https://YOUR_MINIO_SER
 
 > [!NOTE]
 > You will need a working Go environment. Therefore, please follow [How to install Go](https://golang.org/doc/install).
-> Minimum version required is ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/Mnimqa/console)
+> Minimum version required is ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/Mnimqa/minio-admin-console)
 
 ```
-git clone https://github.com/Mnimqa/console.git
+git clone https://github.com/Mnimqa/minio-admin-console.git
 cd console
 docker build -t console .
 ```
@@ -202,7 +205,7 @@ Console is licensed under the [GNU AGPLv3](LICENSE).
 ## Star History
 
 <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Mnimqa/console&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Mnimqa/console&type=date&legend=top-left" />
-   <img alt="Console Star History Chart" src="https://api.star-history.com/svg?repos=Mnimqa/console&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Mnimqa/minio-admin-console&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Mnimqa/minio-admin-console&type=date&legend=top-left" />
+   <img alt="Console Star History Chart" src="https://api.star-history.com/svg?repos=Mnimqa/minio-admin-console&type=date&legend=top-left" />
  </picture>
